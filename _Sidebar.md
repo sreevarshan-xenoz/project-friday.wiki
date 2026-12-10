@@ -1,0 +1,46 @@
+**[FRIDAY](Home)**
+
+- [Install](Install)
+- [Using FRIDAY](Using)
+- [Reference](Reference)
+- [Settings](Settings)
+- [Privacy and security](Privacy-and-Security)
+- [Windows and Linux](Windows-and-Linux)
+
+<details>
+<summary>All the Using pages</summary>
+
+- [The three keys](The-three-keys)
+- [The answer pill](The-answer-pill)
+- [Without a model](Without-a-model)
+- [Local AI on a small computer](Local-AI-on-a-small-computer)
+- [A local engine you installed yourself](A-local-engine-you-installed-yourself)
+- [Ollama cloud](Ollama-cloud)
+- [Empero](Empero)
+- [Public free models](Public-free-models)
+- [Control the desktop (FRIDAY OS)](Control-the-desktop-FRIDAY-OS)
+- [Talking to FRIDAY](Talking-to-FRIDAY)
+- [Notes of a call (Linux)](Notes-of-a-call-Linux)
+- [Spoken answers (FRIDAY OS)](Spoken-answers-FRIDAY-OS)
+- [How is my computer doing?](How-is-my-computer-doing)
+- [The first-login tour](The-first-login-tour)
+- [Other ways to ask](Other-ways-to-ask)
+- [Privacy](Privacy-and-Security)
+- [Accessibility](Accessibility)
+- [The launcher](The-launcher)
+- [The desktop](The-desktop)
+- [Wallpaper engines](Wallpaper-engines)
+- [App bundles](App-bundles)
+- [Face unlock](Face-unlock)
+- [System helper](System-helper)
+- [Standing tasks](Standing-tasks)
+- [Decisions, and where you stopped](Decisions-and-where-you-stopped)
+- [Coding agents](Coding-agents)
+- [Behind a proxy](Behind-a-proxy)
+- [Questions about FRIDAY](Questions-about-FRIDAY)
+- [Updates](Updates)
+- [Troubleshooting](Troubleshooting)
+- [Your phone (FRIDAY Mobile)](Your-phone-FRIDAY-Mobile)
+- [AI companion (optional, Linux)](AI-companion-optional-Linux)
+
+</details>

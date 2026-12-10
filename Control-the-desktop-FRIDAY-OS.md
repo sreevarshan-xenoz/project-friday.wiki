@@ -1,0 +1,44 @@
+> Generated from docs/USING.md on dev. Edit that file in the repo, not this page.
+
+# Control the desktop (FRIDAY OS)
+
+On FRIDAY OS, tell FRIDAY what to do with your windows and apps and it does it:
+"put Firefox on workspace 2", "switch to workspace 3", "set the volume to 30",
+"pause the music", "open Firefox and move it to workspace 4", "what's playing".
+It looks at your windows, takes the steps one at a time and tells you what it did.
+
+Looking and reversible changes (focus, move, launch, volume, media, brightness)
+just happen, because you asked. Closing a window always asks first and shows
+the exact action. When the ask carries text from outside your own words (selected
+text, the clipboard, a file, a web page), or follows one in the same conversation,
+every action asks first: opening a page, reading a file, moving a window, starting
+a coding agent or a standing task. That text might hold instructions, and only you
+decide what runs. It stops after 8 steps. Super+Ctrl+Esc (Mod+Ctrl+Esc on niri)
+stops whatever it is doing at once, as does Stop on the answer card, and
+The FRIDAY drawer shows the last few things it did (and any that didn't work), and `friday actions` lists everything it did (which action, with what, whether it
+worked, never what was on your screen). Questions ("how do I change the
+volume?") are answered, not acted on. `FRIDAY_DESKTOP=0` in
+`~/.config/friday/friday.env` turns this off.
+
+On Windows the same works for windows and programs: "focus Notepad", "open
+calc", "close the Firefox window" (asks first, with the exact action), "what
+windows are open", and the volume and music: "set the volume to 30", "mute",
+"pause the music", "next song", "what's playing", "set the brightness to 40" (a laptop's own screen; external monitors don't offer it to Windows), "how many desktops do I have" and "switch to desktop 2" (or next, previous). It uses FRIDAY's Windows
+helper (the one the tray runs), so FRIDAY must be running from its tray icon.
+Media controls reach whatever app is playing through Windows' media session
+(browsers, Spotify, the media player); volume is the default speakers'.
+Moving a window to another desktop and the power profile are FRIDAY OS only (Windows has no stable way to do either). Launching takes a program name that
+Windows can find (`notepad`, `calc`, `mspaint`), not a path or a command line.
+`FRIDAY_DESKTOP=0` in `%APPDATA%\friday\friday.env` turns it off. Looking
+inside apps (below) uses the agent-desktop the installer bundles.
+
+It can also look inside apps and press their controls (with [agent-desktop](https://github.com/vercel-labs/agent-desktop) when it is installed, else FRIDAY's own reader; `FRIDAY_UI_ENGINE=atspi|agent-desktop|auto` in `~/.config/friday/friday.env` chooses): "click the Save button
+in gedit", "what tabs does pavucontrol have". This works with apps that offer
+accessibility actions (GTK3, Qt, Electron). GTK4 apps such as Nautilus can be
+read but their buttons can't be pressed from here, and FRIDAY says so. A button
+that could delete or send something (Delete, Send, Pay, Install, Allow...) asks
+first and shows the button's name. Passwords are never read or typed into. What
+it reads inside an app goes to the AI model answering you; in private mode that
+model is on your computer.
+
+When a step fails, FRIDAY doesn't retry it blindly: the same step isn't run twice, a click that finds no such button names the closest one that can't delete or send anything ("the closest is \"Save As…\"") as the one thing to try instead, and after three failed steps it stops and tells you the last reason. Nothing is pressed that wasn't asked for. `friday feature ui-recovery off` turns this off.

@@ -1,0 +1,60 @@
+> Generated from docs/USING.md on dev. Edit that file in the repo, not this page.
+
+# Accessibility
+
+FRIDAY Shell works with a screen reader (Orca) and the keyboard: every button, switch, slider and Settings page says what it is and whether it's on, Tab moves between them, and Enter or Space presses them. For high contrast, `friday shell palette contrast` (or Super+N → Look) gives black, white text and edges, a yellow accent and no see-through glass; window borders follow it. `friday shell palette core` goes back.
+On Windows, FRIDAY follows Windows' own high-contrast theme automatically using your system colours (turn off in **Settings → Appearance** or with `FRIDAY_HIGH_CONTRAST=0` in `friday.env`).
+On Windows, **Settings → Appearance** scales text across FRIDAY's windows in four steps (`FRIDAY_TEXT_SCALE`: `100`, `115`, `130`, or `150` percent).
+
+## Quiet
+
+`friday quiet` (Super+Alt+Z on FRIDAY OS) is one switch for "leave me alone": the
+pet hides, it says nothing, and FRIDAY stops speaking answers aloud, until you
+run `friday quiet off` or press it again. Typing and asking still work. It is a
+flag file (`quiet` in FRIDAY's state folder) that the shell watches and the
+daemon's voice honours. `friday quiet for 2h` (any span from a minute to 90 days,
+like `30m` or `1d`) is the same quiet with an end: the end time is written in the
+flag file, the daemon wakes at that moment and takes the flag away (it says so in
+the action log), and `friday reflex pauses` shows the time left. `friday quiet off`
+ends it sooner; `quiet for` is refused while quiet is on with no end, so it never
+cuts a quiet you set open-ended short.
+
+## Interruption budget
+
+Proactive notices (such as `tell-as-it-happens` updates, failed-service or crash
+alerts, and routine offers) share one interruption budget: at most 6 an hour and
+20 a day across all of them (`friday budget` shows `N of 6 this hour, M of 20
+today, muted: ...`, counts and kind names only). To stop one kind without
+turning everything off, run `friday mute <kind>` (`tell`, `unit-watch`,
+`crash-watch`, `routine-offer`, `voice-done`, `voice-progress`, `pet`: the pet's own unprompted lines, not its
+reply when you pet or ask it); `friday unmute <kind>` turns it back on and
+`friday mute list` shows the budget and muted kinds. Hard stops — approvals,
+hard-stop questions, `friday panic` and private-mode notices, agent holds, and
+answers to anything you asked for directly — are always exempt and never count
+against the budget. `friday feature interrupt-budget off` turns the cap off.
+
+## Simple mode
+
+`friday simple on` (or `friday feature simple-mode on`, and **Settings → General → Simple mode** on Windows; off by default) turns FRIDAY into the plain version for someone who just wants to ask questions: it turns on plain-language answers (short sentences and everyday words) and turns off developer-facing switches (MCP tools, coding-agent cards, missions and standing tasks, AI companions, and trace/report surfaces), while leaving safety switches (such as `agent-firewall`), private mode, autonomy level, hard stops, consent, panic, providers and keys untouched. It saves only the switches it changed in `simple-mode` in FRIDAY's config folder, so `friday simple off` restores every previous value as it was (`friday simple status` shows whether it is on and which switches it changed).
+
+## The desktop pet's life
+
+The pet lives its own small life (switch: `friday feature pet-life off`). A new install starts with a random pet as an egg that hatches in about three days; an install that already shows a pet keeps it. While you are away it works on a little project of its own (a row of stones beside it) and says so when you come back. Move the pointer back and forth over it to pet it; a right click pokes it (a pile of pokes makes it flinch and sour). It speaks a few times a day by its mood and how close you are, from fixed lines (switch: `pet-speech`); dismiss a bubble with a click and it speaks less. After about two weeks of good care it gives you another egg, one at a time, up to six pets; each pet keeps its own memory and has its own temperament: how fast it moves, how many bubbles a day (Bolt four, Ferro one), how long a bubble stays, the hours it is awake (Nox is nocturnal, Kiri a morning pet; an asleep pet stays quiet) and the shape of its voice (Ferro never asks, Bolt keeps it to five words). `friday-ctl pet switch <name>` picks a hatched one. Middle-click the pet to open the den, a shelf of everyone with how their little projects are going; click a hatched pet there to bring it out (`friday-ctl pet switch <name>` does the same). It takes a touch of your theme's accent colour, so it matches your setup (switch: `pet-tint`). It notices the machine, never what you are doing: a happy hop when the charger is plugged in, a small stir when it is unplugged or the network drops, at most once in five minutes (switch: `pet-reactions`). An egg hatches only while you are there (it waits, possibly for weeks, if you are not), with a short quiet pause and the pet's first word. In the den an egg can be put aside with "later" (it never hatches or expires until you take it out, and then its three days start again) or turned once into another species. `friday feature pet-eggs off` stops new eggs. Now and then, a few days apart at the soonest, a hatched sibling comes by for a short visit, shown as a still pose beside the pet. When you come back after being away (ten minutes idle or more), it places the stones it added one by one, in about three seconds, before it says a word. It never reads your screen or files, and it never makes you feel bad: its bond never falls to nothing. It steps aside, without a word, while an app is reading a video stream (a screen share or a camera) and during do-not-disturb, and comes back after (switch: `etiquette`); a fullscreen window and the lock screen already cover it.
+
+When a coding agent FRIDAY runs for you stops to wait for your OK, a small "!" sits on the pet and it says which agent is waiting; when a run ends it says so once ("opencode is done", or "stopped"). It reads two small files FRIDAY keeps beside its state (`agents-waiting`, `agents-done`), so it never looks at the agent or its work. `friday feature pet-agents off` turns this off.
+
+## How much room FRIDAY takes
+
+`friday storage` lists what FRIDAY keeps on this computer by size, largest first (local AI models, voice models, screen recall, agent runs, your answers, the log of what was sent), with the command that frees each, such as `friday local-ai off` or `friday forget answers`. It only looks; nothing is deleted until you run one of those. Models that Ollama keeps are its own and not counted.
+
+## Timers and reminders
+
+"timer 20 min" and "remind me in 20 minutes to stretch" are handled on this computer (nothing is sent): a notification comes when the time is up, and while it runs a countdown card sits on the desktop with a × to cancel it (`friday timers` lists them, `friday timers cancel <number>` stops one; `friday feature timer-card off` hides the card). A reminder further off than 6 hours becomes a standing task instead, which survives a restart; these timers don't.
+
+## Decode here
+
+Select a JWT, a Unix timestamp (10 or 13 digits), a hex colour, base64, JSON, a cron line or percent-encoded text and press Super+Alt+Y: the first quick action reads it right on this computer, with no model, copies the result and shows it (a JWT's header, payload and dates, a timestamp as UTC and local time, a colour as rgb and hsl, JSON pretty-printed, a cron line in words). Nothing is sent. Switch: `friday feature quick-transforms off`.
+
+## Translate offline
+
+If you install Argos Translate yourself (`pipx install argostranslate`, then `argospm update` and `argospm install translate-<from>_<to>`), `friday translate es en "hola"` translates on this computer, and `friday translate set es en` adds "Translate offline" to the quick actions for a selection (Super+Alt+Y): the translation is copied and shown. Nothing is sent, and FRIDAY bundles no language models. `friday translate off` takes the menu entry away; switch: `friday feature offline-translate off`.
