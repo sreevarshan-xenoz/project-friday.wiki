@@ -35,6 +35,7 @@ disturb, and the `friday` commands below are Linux only so far.
 - [The launcher](The-launcher)
 - [The desktop](The-desktop)
 - [FRIDAY Pop and the wallpaper packs (optional, Linux, Hyprland)](FRIDAY-Pop-and-the-wallpaper-packs-optional-Linux-Hyprland)
+- [The suzuha look (optional, Linux, niri)](The-suzuha-look-optional-Linux-niri)
 - [Wallpaper engines](Wallpaper-engines)
 - [App bundles](App-bundles)
 - [Face unlock](Face-unlock)
