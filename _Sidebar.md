@@ -29,6 +29,7 @@
 - [Accessibility](Accessibility)
 - [The launcher](The-launcher)
 - [The desktop](The-desktop)
+- [FRIDAY Pop and the wallpaper packs (optional, Linux, Hyprland)](FRIDAY-Pop-and-the-wallpaper-packs-optional-Linux-Hyprland)
 - [Wallpaper engines](Wallpaper-engines)
 - [App bundles](App-bundles)
 - [Face unlock](Face-unlock)
