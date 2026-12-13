@@ -19,6 +19,7 @@
 - [Empero](Empero)
 - [Public free models](Public-free-models)
 - [Control the desktop (FRIDAY OS)](Control-the-desktop-FRIDAY-OS)
+- [Music with riff](Music-with-riff)
 - [Talking to FRIDAY](Talking-to-FRIDAY)
 - [Notes of a call (Linux)](Notes-of-a-call-Linux)
 - [Spoken answers (FRIDAY OS)](Spoken-answers-FRIDAY-OS)
