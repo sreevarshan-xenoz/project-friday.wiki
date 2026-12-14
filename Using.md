@@ -31,6 +31,7 @@ disturb, and the `friday` commands below are Linux only so far.
 - [How is my computer doing?](How-is-my-computer-doing)
 - [The first-login tour](The-first-login-tour)
 - [Other ways to ask](Other-ways-to-ask)
+- [Show me where](Show-me-where)
 - [Privacy](Privacy-and-Security)
 - [Accessibility](Accessibility)
 - [The launcher](The-launcher)
